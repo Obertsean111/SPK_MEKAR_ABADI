@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_ma.png') }}">
     <title>Login SPK - CV Mekar Abadi</title>
 
     <link
