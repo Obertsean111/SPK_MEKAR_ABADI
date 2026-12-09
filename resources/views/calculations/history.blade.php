@@ -7,7 +7,9 @@
         <h3 class="mb-1">Riwayat Ranking</h3>
         <p class="text-muted mb-0">Daftar seluruh hasil ROC-SAW yang pernah disimpan berdasarkan periode pengamatan.</p>
     </div>
+    @if(auth()->user()->role === 'ppic')
     <a href="{{ route('calculation.index') }}" class="btn btn-dark">Buat Perhitungan</a>
+    @endif
 </div>
 
 <div class="card p-3">

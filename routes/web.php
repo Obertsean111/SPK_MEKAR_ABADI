@@ -12,9 +12,16 @@ use App\Http\Controllers\StockController;
 Route::get('/', fn () => redirect()->route('login'));
 Route::get('/login', [AuthController::class, 'show'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'role:ppic,karyawan'])->group(function () {
+    Route::get('/results', [CalculationController::class, 'results'])->name('results.index');
+    Route::get('/results/{calculation}', [CalculationController::class, 'show'])->name('results.show');
+    Route::get('/history', [CalculationController::class, 'history'])->name('calculation.history');
+
+});
+
+Route::middleware(['auth', 'role:ppic'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('/products', ProductController::class)->except(['show']);
     Route::resource('/sales', SaleController::class)->except(['show']);
@@ -30,8 +37,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/calculation', [CalculationController::class, 'index'])->name('calculation.index');
     Route::post('/calculation/run', [CalculationController::class, 'run'])->name('calculation.run');
 
-    Route::get('/results', [CalculationController::class, 'results'])->name('results.index');
-    Route::get('/results/{calculation}', [CalculationController::class, 'show'])->name('results.show');
-
-    Route::get('/history', [CalculationController::class, 'history'])->name('calculation.history');
 });

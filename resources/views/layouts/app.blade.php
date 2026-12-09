@@ -1311,6 +1311,7 @@
         <nav class="sidebar-menu">
 
 
+            @if(Auth::user()->role === 'ppic')
             <a href="{{ route('dashboard') }}">
 
                 <i class="bi bi-speedometer2"></i>
@@ -1377,6 +1378,7 @@
             </a>
 
 
+            @endif
             <a href="{{ route('results.index') }}">
 
                 <i class="bi bi-bar-chart-line"></i>
@@ -1397,6 +1399,7 @@
                 </span>
 
             </a>
+
 
 
         </nav>
@@ -1491,7 +1494,7 @@
 
                 <span class="user-role">
 
-                    {{ Auth::user()->name }}
+                    {{ Auth::user()->name }} ({{ Auth::user()->role === 'ppic' ? 'PPIC' : 'Karyawan' }})
 
                 </span>
 

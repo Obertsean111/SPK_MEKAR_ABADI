@@ -209,7 +209,7 @@ class CalculationController extends Controller
 
     public function results()
     {
-        $calculation = Calculation::latest()->first();
+        $calculation = Calculation::latest('created_at')->latest('id')->first();
 
         return $calculation
             ? redirect()->route('results.show', $calculation)
