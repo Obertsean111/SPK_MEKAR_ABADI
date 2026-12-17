@@ -303,29 +303,3 @@ Aplikasi ini dikembangkan untuk keperluan penelitian akademik dan mendukung pros
 ---
 
 **Sistem Pendukung Keputusan Prioritas Restock Produk CV Mekar Abadi | ROC-SAW**
-
-## 📸 Dokumentasi Aplikasi
-
-### Halaman Login
-![Login](screenshots/login.png)
-
-### Halaman Dashboard
-![Dashboard](screenshots/dashboard.png)
-
-### Halaman Data Produk
-![Data Produk](screenshots/produk.png)
-
-### Halaman Data Penjualan
-![Data Penjualan](screenshots/penjualan.png)
-
-### Halaman Data Stok
-![Data Stok](screenshots/stok.png)
-
-### Halaman Perhitungan ROC-SAW
-![Perhitungan](screenshots/perhitungan.png)
-
-### Halaman Hasil Pemeringkatan
-![Ranking](screenshots/ranking.png)
-
-### Halaman Riwayat Perhitungan
-![History](screenshots/history.png)
