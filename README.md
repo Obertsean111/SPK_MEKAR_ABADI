@@ -1,66 +1,331 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Sistem Pendukung Keputusan Prioritas Restock Produk
+## CV Mekar Abadi – Metode ROC-SAW
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-9-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+![Railway](https://img.shields.io/badge/Deployment-Railway-131415?logo=railway&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📖 Deskripsi Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Sistem Pendukung Keputusan (SPK) Prioritas Restock Produk merupakan aplikasi berbasis web yang dikembangkan untuk membantu CV Mekar Abadi dalam menentukan prioritas pengadaan kembali persediaan produk secara sistematis, objektif, dan terukur.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sistem ini mengimplementasikan kombinasi metode Rank Order Centroid (ROC) dan Simple Additive Weighting (SAW). Metode ROC digunakan untuk menentukan bobot berdasarkan urutan tingkat kepentingan kriteria, sedangkan metode SAW digunakan untuk menghitung nilai preferensi dan menghasilkan pemeringkatan produk.
 
-## Learning Laravel
+Hasil pemeringkatan digunakan sebagai rekomendasi bagi bagian Production Planning and Inventory Control (PPIC) dalam menentukan produk yang perlu diprioritaskan untuk restock.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🎯 Tujuan Pengembangan
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Membantu perusahaan menentukan prioritas restock produk.
+- Mendukung pengambilan keputusan berdasarkan data historis.
+- Mengurangi subjektivitas dalam menentukan prioritas restock.
+- Mempermudah pengolahan data dan proses pemeringkatan produk.
+- Meningkatkan efektivitas pengambilan keputusan oleh bagian PPIC.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✨ Fitur Utama
 
-## Laravel Sponsors
+- Autentikasi pengguna.
+- Dashboard dan visualisasi data.
+- Pengelolaan data produk.
+- Pengelolaan data penjualan.
+- Pengelolaan data stok berdasarkan periode bulanan.
+- Pengelolaan data kriteria.
+- Import data penjualan melalui Excel atau CSV.
+- Pemilihan periode perhitungan secara dinamis.
+- Pembobotan kriteria menggunakan metode ROC.
+- Normalisasi dan perhitungan preferensi menggunakan metode SAW.
+- Pemeringkatan prioritas restock produk.
+- Visualisasi lima produk dengan prioritas tertinggi.
+- Penyimpanan riwayat hasil perhitungan.
+- Pengelolaan hak akses pengguna.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## 📊 Metode Pengambilan Keputusan
 
-### Premium Partners
+### 1. Rank Order Centroid (ROC)
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+Metode ROC digunakan untuk menentukan bobot setiap kriteria berdasarkan urutan tingkat kepentingannya.
 
-## Contributing
+Rumus pembobotan ROC:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+$$
+W_k = \frac{1}{n}\sum_{i=k}^{n}\frac{1}{i}
+$$
 
-## Code of Conduct
+Keterangan:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Wk = Bobot kriteria pada urutan ke-k.
+- n = Jumlah kriteria.
+- k = Urutan tingkat kepentingan kriteria.
+- i = Indeks penjumlahan.
 
-## Security Vulnerabilities
+### 2. Simple Additive Weighting (SAW)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Metode SAW digunakan untuk menentukan nilai preferensi setiap alternatif melalui proses normalisasi dan penjumlahan terbobot.
 
-## License
+Normalisasi kriteria benefit:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+$$
+r_{ij} = \frac{x_{ij}}{\max_i x_{ij}}
+$$
+
+Normalisasi kriteria cost:
+
+$$
+r_{ij} = \frac{\min_i x_{ij}}{x_{ij}}
+$$
+
+Perhitungan nilai preferensi:
+
+$$
+V_i = \sum_{j=1}^{n} w_j r_{ij}
+$$
+
+Keterangan:
+
+- Vi = Nilai preferensi alternatif ke-i.
+- wj = Bobot kriteria ke-j.
+- rij = Nilai hasil normalisasi.
+- xij = Nilai alternatif terhadap kriteria.
+- n = Jumlah kriteria.
+
+Alternatif dengan nilai preferensi tertinggi memperoleh peringkat prioritas restock tertinggi.
+
+## ⚙️ Alur Sistem
+
+```mermaid
+flowchart TD
+    A[Login Pengguna] --> B[Dashboard]
+    B --> C[Pengelolaan Data Produk]
+    B --> D[Pengelolaan Data Penjualan dan Stok]
+    B --> E[Pengelolaan Kriteria]
+    C --> F[Pemilihan Periode Perhitungan]
+    D --> F
+    E --> F
+    F --> G[Pembentukan Matriks Keputusan]
+    G --> H[Pembobotan ROC]
+    H --> I[Normalisasi SAW]
+    I --> J[Perhitungan Nilai Preferensi]
+    J --> K[Pemeringkatan Produk]
+    K --> L[Rekomendasi Prioritas Restock]
+    L --> M[Penyimpanan Riwayat Perhitungan]
+```
+
+## 🛠️ Teknologi yang Digunakan
+
+| Teknologi | Keterangan |
+|---|---|
+| Laravel 9 | Framework backend |
+| PHP 8.2 | Bahasa pemrograman |
+| MySQL | Database management system |
+| Blade | Template engine |
+| Bootstrap 5 | Framework antarmuka |
+| HTML | Struktur halaman |
+| CSS | Desain antarmuka |
+| JavaScript | Interaksi pengguna |
+| Composer | PHP dependency manager |
+| GitHub | Version control |
+| Railway | Cloud deployment |
+
+## 📁 Struktur Proyek
+
+```text
+SPK_MEKAR_ABADI/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   └── web.php
+├── storage/
+├── tests/
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+└── README.md
+```
+
+## 💻 Instalasi dan Konfigurasi
+
+### 1. Persyaratan Sistem
+
+Pastikan perangkat telah memiliki:
+
+- PHP 8.2 atau versi yang kompatibel.
+- Composer.
+- MySQL.
+- Node.js dan NPM.
+- Git.
+
+### 2. Clone Repository
+
+```bash
+git clone https://github.com/Obertsean111/SPK_MEKAR_ABADI.git
+cd SPK_MEKAR_ABADI
+```
+
+### 3. Instalasi Dependency
+
+```bash
+composer install
+npm install
+npm run build
+```
+
+### 4. Konfigurasi Environment
+
+Salin file `.env.example` menjadi `.env`.
+
+Untuk Windows:
+
+```bash
+copy .env.example .env
+```
+
+Untuk Linux atau macOS:
+
+```bash
+cp .env.example .env
+```
+
+Kemudian generate application key:
+
+```bash
+php artisan key:generate
+```
+
+### 5. Konfigurasi Database
+
+Buat database MySQL dengan nama:
+
+```sql
+CREATE DATABASE spk_restock;
+```
+
+Sesuaikan konfigurasi database pada file `.env`.
+
+```env
+APP_NAME="SPK Mekar Abadi"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=spk_restock
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 6. Migrasi Database
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+### 7. Menjalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Akses aplikasi melalui browser:
+
+http://localhost:8000
+
+## 🌐 Live Demo
+
+Aplikasi telah dideploy menggunakan layanan cloud Railway.
+
+**Link Aplikasi:**
+
+https://spkmekarabadi-production.up.railway.app
+
+## 📸 Dokumentasi Aplikasi
+
+Beberapa halaman utama pada aplikasi:
+
+- Halaman Login.
+- Halaman Dashboard.
+- Halaman Data Produk.
+- Halaman Data Penjualan.
+- Halaman Data Stok.
+- Halaman Data Kriteria.
+- Halaman Perhitungan ROC-SAW.
+- Halaman Hasil Pemeringkatan.
+- Halaman Riwayat Perhitungan.
+
+## 🔒 Keamanan Sistem
+
+- Autentikasi pengguna.
+- Pembatasan hak akses berdasarkan peran pengguna.
+- Validasi data masukan.
+- Enkripsi password pengguna.
+- Perlindungan Cross-Site Request Forgery (CSRF).
+- Penyimpanan konfigurasi sensitif melalui environment variables.
+
+## 📝 Batasan Sistem
+
+Sistem ini berfungsi sebagai alat pendukung pengambilan keputusan dalam menentukan prioritas restock produk.
+
+Hasil pemeringkatan merupakan rekomendasi bagi pihak perusahaan dan tidak secara otomatis melakukan pembelian atau pengadaan produk. Keputusan akhir tetap berada pada pihak yang berwenang di perusahaan.
+
+## 👨‍💻 Pengembang
+
+**Obert Sean**
+
+- Program Studi: Sistem Informasi
+- Jenis Proyek: Tugas Akhir
+- Objek Penelitian: CV Mekar Abadi
+- Metode: Rank Order Centroid (ROC) dan Simple Additive Weighting (SAW)
+- GitHub: [Obertsean111](https://github.com/Obertsean111)
+
+## 📄 Hak Cipta
+
+Copyright © Obert Sean.
+
+Aplikasi ini dikembangkan untuk keperluan penelitian akademik dan mendukung proses pengambilan keputusan prioritas restock produk pada CV Mekar Abadi.
+
+---
+
+**Sistem Pendukung Keputusan Prioritas Restock Produk CV Mekar Abadi | ROC-SAW**
+
+## 📸 Dokumentasi Aplikasi
+
+### Halaman Login
+![Login](screenshots/login.png)
+
+### Halaman Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Halaman Data Produk
+![Data Produk](screenshots/produk.png)
+
+### Halaman Data Penjualan
+![Data Penjualan](screenshots/penjualan.png)
+
+### Halaman Data Stok
+![Data Stok](screenshots/stok.png)
+
+### Halaman Perhitungan ROC-SAW
+![Perhitungan](screenshots/perhitungan.png)
+
+### Halaman Hasil Pemeringkatan
+![Ranking](screenshots/ranking.png)
+
+### Halaman Riwayat Perhitungan
+![History](screenshots/history.png)
